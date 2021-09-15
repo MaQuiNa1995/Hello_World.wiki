@@ -83,6 +83,7 @@ func main() {
 En go tenemos diferentes formas de declaración de variables
 
 ## Tipos de datos básicos
+https://golangbyexample.com/all-data-types-in-golang-with-examples/#Basic_Types
 
 ### Enteros
 
@@ -155,8 +156,6 @@ Por defecto su valor es false
 1. AND –> &&
 2. OR  –> ||
 3. Negación –> !
-
-
 
 ## Inicializaciones
 ### Inicialización Completa
