@@ -44,17 +44,17 @@ Si habeis instalado el cliente de 32 bits de golang tendreis problemas con el an
 ### Hola mundo en Visual studio
 
 Crearemos un proyecto Golang y del sistema de archivos que nos creará iremos a la carpeta src y crearemos una carpeta adicional será en esta donde crearemos nuestro archivo Main.go con el siguiente contenido
+```
+package main
 
-`package main`
+import (
+	"fmt"
+)
 
-`import (`
-	`"fmt"`
-`)`
-
-`func main() {`
-	`fmt.Println("Hola mundo")`
-`}`
-
+func main() {
+	fmt.Println("Hola mundo")
+}
+```
 
 Para ejecutar el programa iremos a la vista de la terminal en nuestro visual studio y como este estará ya ubicado en la carpeta de nuestro proyecto
 solo tendremos que ejecutar el siguiente comando
@@ -67,24 +67,28 @@ Deberíamos de poder ver nuestro hola mundo
 
 # Zonas básicas En un archivo Go
 ## Paquete
-package main
+`package main`
 
 ## Import
 Aqui irían todas las declaraciones de importación sobre librerías de sistema por poner un ejemplo
-
+```
 import (
 	"fmt"
 	"strconv"
 )
-
+```
 ## Función Principal
-
+```
 func main() {
     // Aqui iría el código de nuestro punto de entrada al proyecto
 }
-
+```
 # Variables
 En go tenemos diferentes formas de declaración de variables
+
+## Scope de variables y convención de nombres
+1. Pascal case -> Export variables (Variables Globales)
+1. Camel Case -> internal variables (Variables de paquete)
 
 ## Tipos de datos básicos
 https://golangbyexample.com/all-data-types-in-golang-with-examples/#Basic_Types
@@ -166,9 +170,10 @@ Por defecto su valor es false
 `var numero int = 1`
 
 ### Inicialización Tardía
-`var numero3 int`
-
-`numero3 = 3`
+```
+var numero3 int
+numero3 = 3
+```
 
 ### Inicialización Abreviada (Type Inference)
 `numero2 := 2`
@@ -177,24 +182,43 @@ El único problema de esta forma de declaración es que cuando, por ejemplo tene
 	
 ### Inicialización múltiple
 Podemos como en otros lenguajes usar la asignación múltiple con cualquier de las 3 formas anteriores
-
+```
 var nombre, github string = "MaQuiNa", "https://github.com/MaQuiNa1995"
-
 numero, numero2 := 1, 2
+```
+
+## Colecciones
+
+### Arrays
+
+### Slices
 
 ## Constantes
 
 Van precedidas de la palabra const
 1. `const constante string = "constante"`
 1. `const constante = "constante"`
-Como dato curioso en otros lenguajes tipo java puedes tener asignacioens de constantes que dependan en la ejecución de una función por ejemplo es decir que se resuelvan en tiempo de ejecución , en Golang eso no se puede
+Como dato curioso en otros lenguajes tipo java puedes tener asignacioens de constantes que dependan en la ejecución de una función por ejemplo es decir que se resuelvan en tiempo de ejecución , en Golang eso no se puede pero sin embargo las operaciones matemáticas entre literales o constantes si que están permitidas 
 
+a nivel de compilador:
+1. Son inmutables puede aplicarse el "shadow"
+2. Son reemplazadas por el compilador en tiempo de compilación
+3. El valor debe poder ser calculado en tiempo de compilación
+
+```
+const(
+	numero1 = 1
+	numero2 = 2
+	numero3 = numero1 + numero2 // valdría 3
+)
+```
 Y como último dato importante no se puede hacer una constante de una **colección**, estos **siempre serán variables**
 
 ### Constantes enumerados
 
 Suelen ir a nivel de paquete y mas raramente a nivel de función (aunque no deberías)
 
+#### Declaración completa simple con iota
 puedes usar a nivel de paquete la siguiente forma de declarar una enumeracion de constantes
 ```
 const (
@@ -205,6 +229,7 @@ const (
 ```
 En este caos al usar iota este actua como un contador que empieza desde 0 y va incrementando su valor en 1
 
+#### Declaración simple con iota
 Si quitamos el iota de la constante 2 y 3 tendríamos el mismo resultado ya que el compilador de go asigna a las constantes que no están inicializadas explicitamente el ultimo valor seteado de tal manera 
 ```
 const (
@@ -213,7 +238,7 @@ const (
 	constanteEnumerada3  // valdría 2
 )
 ```
-
+#### Declaración simple con literales
 Ahora si en vez de usar iota usamos un literal todas las constantes por debajo de esa tendrán ese valor hasta que se setee otro literal de tal manera
 
 ```
@@ -225,7 +250,8 @@ const (
 )
 ```
 
-Ahora bien si tenemos por ejemplo 2 bloques de constantes y usamos iota en los 2 iota el valor se reiniciara para cada bloque de tal manera
+#### Multiples declaraciones de bloques con iota
+Ahora bien si tenemos por ejemplo 2 bloques de constantes y usamos iota en los 2 iota el valor se reiniciara para cada bloque (Osea que el scope de iota esta ligado a cada bloque de constantes ) de tal manera
 ```
 const (
 	constanteEnumerada = iota  // valdría 0
@@ -233,16 +259,100 @@ const (
 )
 
 const (
-	constanteEnumerada5 = iota // valdría 0
+	constanteEnumerada3 = iota // valdría 0
 )
 ```
+Recuerda que las operacioens matemáticas entre constantes o literales están permitidas asique podríamos hacer algo parecido a esto
+```
+const (
+	constanteEnumerada = iota + 5  // valdría 5
+	constanteEnumerada2            // valdría 6 
+)
+```
+
+o algo un poco mas útil sería aprobechar esa funcionlidad para hacer potencias a traves del operador bitwise (<<) como dijimos antes no se pueden llamar a funciones y en Go para hacer el tema de potencias necesitas usar la librería de math por lo tanto para poder hacer potencias tendríamos algo como esto:
+
+```
+const (
+	_  = iota
+	KB = 1 << (10 * iota) // Con esto conseguimos una potencia 10^1
+	MB					  // Con esto conseguimos una potencia 10^2 etc
+	GB
+	TB
+	PB
+	EB
+	ZB
+	YB
+)
+
+func main() {
+	// Aqui tenemos un decimal que representa el peso de un fichero
+	fileSize := 4000000000.
+	/*
+		Con el Printf aplicamos cierto formato
+		%.2f -> decimal de precisión 2
+		concatenado con " GB"
+	*/
+	fmt.Printf("%.2f GB", fileSize/GB) // Imprime 3.73 GB
+}
+```
+
+Tambien podrías usar los operadores Shift (>>)
+
+#### Usos del valor 0 con iota
+Un buen caso para usar las constantes enumeradas sería:
+
+```
+const (
+	especialistaError = iota
+	especialistaGato
+	especialistaPerro
+	especialistaHamster
+)
+
+func main() {
+	var tipoEspecialista int
+	fmt.Println(tipoEspecialista == especialistaError) // True
+
+	tipoEspecialista = 1
+	fmt.Println(tipoEspecialista == especialistaGato) // True
+
+}
+```
+
+#### Descartes de valores con iota
+
+podemos descartar un valor generado por iota usando `_` un ejemplo:
+```
+const (
+	_ = iota			// Descartamos el valor 0
+	especialistaGato	// Valdría 1
+	especialistaPerro	// Valdría 2
+	especialistaHamster // Valdría 3
+)
+
+func main() {
+	tipoEspecialista := 1
+	fmt.Println(tipoEspecialista == especialistaGato) // True
+}
+```
+Podemos descartar multiples valores
+```
+const (
+	_                = iota // Descartamos el valor 0
+	_                = iota // Descartamos el valor 1
+	especialistaGato        // Valdría 2
+)
+```
+
+En el que para verificar que una constante no está inicializada usamos la constante `especialistaError` que vale 0
 
 ### Convencioens de nombre
 En otros lengajes verías nombres parecido a esto: CONSTANTE_PI sin embargo en go la convención es la misma que con las variables para el mismo caso en go sería constantePi si queremos que solo sea accesible desde ese paquete o ConstantePi para que sea accesible globalmente (esto aplicado a variables a nivel de paquete las de nivel de función serían con minúscula siempre)
 
 # Scope de variables y convención de nombres
-1. Pascal case
-1. Camel Case
+1. Pascal case -> Export variables (Variables Globales)
+1. Camel Case -> internal variables (Variables de paquete)
 
 ## Nivel de paquete
 En go las variables que estén a nivel de paquete
@@ -265,6 +375,8 @@ Imagínate que tienes:
 si por ejemplo en esa función lees el valor de numero el orden de preferencia hace que leas el valor 2 ya que está mas cercana (de hecho está en el mismo bloque) a esto se le llama "variable shadowning"
 
 Por resumir y que quede claro el shadowning es cuando tenemos la misma variable en distintos scopes entonces la forma de determinar con cual vamos a interactuar es la que mas cercana esté a donde se está usando por ejemplo un `fmt.Println(numero)`
+
+Con esta técnica tambien se puede hacer "shadow" a un tipo de las variables de distintos scopes de la misma forma que de los valores
 
 
 
