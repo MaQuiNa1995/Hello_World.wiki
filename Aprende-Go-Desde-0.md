@@ -182,6 +182,64 @@ var nombre, github string = "MaQuiNa", "https://github.com/MaQuiNa1995"
 
 numero, numero2 := 1, 2
 
+## Constantes
+
+Van precedidas de la palabra const
+1. `const constante string = "constante"`
+1. `const constante = "constante"`
+Como dato curioso en otros lenguajes tipo java puedes tener asignacioens de constantes que dependan en la ejecución de una función por ejemplo es decir que se resuelvan en tiempo de ejecución , en Golang eso no se puede
+
+Y como último dato importante no se puede hacer una constante de una **colección**, estos **siempre serán variables**
+
+### Constantes enumerados
+
+Suelen ir a nivel de paquete y mas raramente a nivel de función (aunque no deberías)
+
+puedes usar a nivel de paquete la siguiente forma de declarar una enumeracion de constantes
+```
+const (
+	constanteEnumerada  = iota // valdría 0
+	constanteEnumerada2 = iota // valdría 1
+	constanteEnumerada3 = iota // valdría 2
+)
+```
+En este caos al usar iota este actua como un contador que empieza desde 0 y va incrementando su valor en 1
+
+Si quitamos el iota de la constante 2 y 3 tendríamos el mismo resultado ya que el compilador de go asigna a las constantes que no están inicializadas explicitamente el ultimo valor seteado de tal manera 
+```
+const (
+	constanteEnumerada  = iota // valdría 0
+	constanteEnumerada2  // valdría 1
+	constanteEnumerada3  // valdría 2
+)
+```
+
+Ahora si en vez de usar iota usamos un literal todas las constantes por debajo de esa tendrán ese valor hasta que se setee otro literal de tal manera
+
+```
+const (
+	constanteEnumerada = 1  // Valdría 1
+	constanteEnumerada2     // Valdría 1
+	constanteEnumerada3 = 2 // Valdría 2
+	constanteEnumerada4     // Valdría 2
+)
+```
+
+Ahora bien si tenemos por ejemplo 2 bloques de constantes y usamos iota en los 2 iota el valor se reiniciara para cada bloque de tal manera
+```
+const (
+	constanteEnumerada = iota  // valdría 0
+	constanteEnumerada2        // valdría 1
+)
+
+const (
+	constanteEnumerada5 = iota // valdría 0
+)
+```
+
+### Convencioens de nombre
+En otros lengajes verías nombres parecido a esto: CONSTANTE_PI sin embargo en go la convención es la misma que con las variables para el mismo caso en go sería constantePi si queremos que solo sea accesible desde ese paquete o ConstantePi para que sea accesible globalmente (esto aplicado a variables a nivel de paquete las de nivel de función serían con minúscula siempre)
+
 # Scope de variables y convención de nombres
 1. Pascal case
 1. Camel Case
@@ -193,7 +251,9 @@ En go las variables que estén a nivel de paquete
 1. Capitalización de acrónimos -> si usamos algún acrónimo este debe estar en mayúscula var direccionHTTP string = "http://localhost:25565"
 
 ## Nivel de función
-En go las variables de función solo estarán disponibles para los miembros de la misma función y si una variable se llama de la misma forma que una a nivel de paquete, la que está a nivel de función será la que se use (aesto se le llama Shadow que explicaremos en mas detalle en el siguiente apartado)
+En go las variables de función solo estarán disponibles para los miembros de la misma función y si una variable se llama de la misma forma que una a nivel de paquete, la que está a nivel de función será la que se use (a esto se le llama Shadow que explicaremos en mas detalle en el siguiente apartado)
+
+Esto no solo aplica a los nombres sino tambien al tipo 
 
 ## Misma variable distintos scope
 En go se puede tener distintas variables con el mismo nombre siempre que estas estén en distintos scope el orden de preferencia que tiene Go sobre esto cuando por ejemplo lees el valor de una variable es que en este caso concreto la variable mas cercana coge precendencia
