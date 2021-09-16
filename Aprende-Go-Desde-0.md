@@ -1,10 +1,10 @@
 # Instalación
 
 ## Descarga
-https://dl.google.com/go/go1.17.1.windows-386.msi
+https://golang.org/dl/
 
-## Instalación en windows
-Ejecuta el msi descargado
+## Instalación
+Ejecuta el msi descargado en el caso de windows o descomprime donde quieras si lo prefieres antes que un instalador, asegurate de que sea el cliente de 64 bits
 
 ## Verificación de la instalación
 go version -> go version go1.17.1 windows/386
@@ -36,6 +36,10 @@ go version -> go version go1.17.1 windows/386
 Como IDE usaremos Visual studio code en el que al entrar te dará la opción de descargar e instalar módulos que puedan sernos útiles como autocompletado y demás
 
 [Descárgalo aquí desde la página oficial](https://az764295.vo.msecnd.net/stable/83bd43bc519d15e50c4272c6cf5c1479df196a4d/VSCodeUserSetup-x64-1.60.1.exe)
+
+cuando lo abrais un pop-up os dará la opción de instalar esos módulos que hablé antes cuando estén todos listos os pondrá en la terminal algo parecido a "you are ready to Go :)"
+
+Si habeis instalado el cliente de 32 bits de golang tendreis problemas con el analizador de codigo y no podreis usarle
 
 ### Hola mundo en Visual studio
 
