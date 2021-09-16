@@ -182,12 +182,18 @@ var nombre, github string = "MaQuiNa", "https://github.com/MaQuiNa1995"
 
 numero, numero2 := 1, 2
 
-# Scope de variables
+# Scope de variables y convención de nombres
+1. Pascal case
+1. Camel Case
+
 ## Nivel de paquete
-En go las variables que estén a nivel de paquete serán accesibles globalmente por todo el programa
+En go las variables que estén a nivel de paquete
+1. Si empiezan por mayúscula -> `var Numero int 5` serán accesibles por todos
+1. Si empiezan por minúscula -> `var numero int 5` será accesible solo en ese paquete
+1. Capitalización de acrónimos -> si usamos algún acrónimo este debe estar en mayúscula var direccionHTTP string = "http://localhost:25565"
 
 ## Nivel de función
-En go las variables de función solo estarán disponibles para los miembros del mismo bloque
+En go las variables de función solo estarán disponibles para los miembros de la misma función y si una variable se llama de la misma forma que una a nivel de paquete, la que está a nivel de función será la que se use (aesto se le llama Shadow que explicaremos en mas detalle en el siguiente apartado)
 
 ## Misma variable distintos scope
 En go se puede tener distintas variables con el mismo nombre siempre que estas estén en distintos scope el orden de preferencia que tiene Go sobre esto cuando por ejemplo lees el valor de una variable es que en este caso concreto la variable mas cercana coge precendencia
@@ -199,13 +205,6 @@ Imagínate que tienes:
 si por ejemplo en esa función lees el valor de numero el orden de preferencia hace que leas el valor 2 ya que está mas cercana (de hecho está en el mismo bloque) a esto se le llama "variable shadowning"
 
 Por resumir y que quede claro el shadowning es cuando tenemos la misma variable en distintos scopes entonces la forma de determinar con cual vamos a interactuar es la que mas cercana esté a donde se está usando por ejemplo un `fmt.Println(numero)`
-
-# Convención de nombres
-## Variables
-1. variables a nivel de paquete -> mayus_snake_case
-2. variables s nivel de método -> camelCase
-3. Acrónimos -> los acrónimos deberán ir siempre en mayúscula
-4. nombre de variable acorde al ciclo de vida de la misma si usamos por ejemplo un entero para un contador podremos perfectamente usar i porque su ciclo de vida será muy corto
 
 
 
