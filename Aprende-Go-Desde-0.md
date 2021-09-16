@@ -89,8 +89,8 @@ https://golangbyexample.com/all-data-types-in-golang-with-examples/#Basic_Types
 
 #### Signed int (Enteros)
 
-| Tipo | Tamaño |
-|-------|-------|
+|Tipo|Tamaño|
+|:---:|:---:|
 | int | Dependiente De Plataforma |
 | int8 | 8 bits/1 byte |
 | int16 | 16 bits/2 byte |
@@ -99,8 +99,8 @@ https://golangbyexample.com/all-data-types-in-golang-with-examples/#Basic_Types
 
 #### Unsigned int (Enteros)
 
-| Tipo | Tamaño |
-|-------|-------|
+|Tipo|Tamaño|
+|:---:|:---:|
 | uint | Dependiente De Plataforma |
 | uint8 | 8 bits/1 byte |
 | uint16 | 16 bits/2 byte |
@@ -108,14 +108,14 @@ https://golangbyexample.com/all-data-types-in-golang-with-examples/#Basic_Types
 | uint64 | 64 bits/8 byte |
 
 ### Decimales
-| Tipo | Tamaño |
-|-------|-------|
+|Tipo|Tamaño|
+|:---:|:---:|
 | float32 | 32 bits or 4 bytes |
 | float64 | 64 bits or 8 bytes |
 
 ### Números complejos
-| Tipo | Tamaño |
-|-------|-------|
+|Tipo|Tamaño|
+|:---:|:---:|
 | complex64 | Parte real e imaginaria son float32 |
 | complex128 | Parte real e imaginaria son float64 |
 
@@ -166,7 +166,7 @@ Por defecto su valor es false
 
 `numero3 = 3`
 
-### Inicalización Abreviada (Type Inference)
+### Inicialización Abreviada (Type Inference)
 `numero2 := 2`
 
 El único problema de esta forma de declaración es que cuando, por ejemplo tenemos `numero2 := 2.` que representaría un número decimal, es que nos inicializa la variable con **float64** no hay ninguna forma de crear un **float32** por esta vía
@@ -177,6 +177,32 @@ Podemos como en otros lenguajes usar la asignación múltiple con cualquier de l
 var nombre, github string = "MaQuiNa", "https://github.com/MaQuiNa1995"
 
 numero, numero2 := 1, 2
+
+# Scope de variables
+## Nivel de paquete
+En go las variables que estén a nivel de paquete serán accesibles globalmente por todo el programa
+
+## Nivel de función
+En go las variables de función solo estarán disponibles para los miembros del mismo bloque
+
+## Misma variable distintos scope
+En go se puede tener distintas variables con el mismo nombre siempre que estas estén en distintos scope el orden de preferencia que tiene Go sobre esto cuando por ejemplo lees el valor de una variable es que en este caso concreto la variable mas cercana coge precendencia
+
+Imagínate que tienes:
+1. Una variable numero con valor 0 a nivel de paquete
+1. Otra que se llame igual con valor 2 a nivel de función
+
+si por ejemplo en esa función lees el valor de numero el orden de preferencia hace que leas el valor 2 ya que está mas cercana (de hecho está en el mismo bloque) a esto se le llama "variable shadowning"
+
+Por resumir y que quede claro el shadowning es cuando tenemos la misma variable en distintos scopes entonces la forma de determinar con cual vamos a interactuar es la que mas cercana esté a donde se está usando por ejemplo un `fmt.Println(numero)`
+
+# Convención de nombres
+## Variables
+1. variables a nivel de paquete -> mayus_snake_case
+2. variables s nivel de método -> camelCase
+3. Acrónimos -> los acrónimos deberán ir siempre en mayúscula
+4. nombre de variable acorde al ciclo de vida de la misma si usamos por ejemplo un entero para un contador podremos perfectamente usar i porque su ciclo de vida será muy corto
+
 
 
 
