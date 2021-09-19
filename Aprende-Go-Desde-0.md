@@ -245,6 +245,21 @@ Profesiones Copia: &[Domador Ilusionista Francotirador]
 ```
 Con el modificador & en la asignación le decimos a go que los dos arrays apunten a la misma dirección de memoria por lo tanto si modificas uno, el otro tambien se ve afectado
 
+
+#### Punteros en Arrays
+Si recuerdas de los arrays si no usábamos el operador `&` no provocabamos que 2 variables apuntasen al mismo hueco de memoria en los slice esto siempre es asi de tal manera que si cambiamos una slice el otro tambien se verá afectado, un ejemplo:
+```
+profesiones := []string{"Caballero Cebolla", "Ilusionista", "Francotirador"}
+profesionesCopia := profesiones
+profesionesCopia[0] = "Alquimista"
+fmt.Printf("Profesiones:       %v\nProfesiones Copia: %v\n", profesiones, profesionesCopia)
+```
+Resultado:
+```
+Profesiones:       [Alquimista Ilusionista Francotirador]
+Profesiones Copia: [Alquimista Ilusionista Francotirador]
+```
+
 ### Slices
 
 Los slice son y tienen la misma funcionalidad que un array con alguna que otra excepción que luego veremos
@@ -311,24 +326,100 @@ Capacidad: 10
 
 #### Funciones de los Slice
 
-Podemos añadir y quitar elementos de un slice a diferencia de un array no tiene un tamaño predefinido
+Podemos añadir y quitar elementos de un slice dinámicamente a diferencia de un array no tiene un tamaño predefinido
 
-
-
-#### Punteros en Arrays
-Si recuerdas de los arrays si no usábamos el operador `&` no provocabamos que 2 variabes apuntasen al mismo hueco de memoria en los slice esto siempre es asi de tal menra que si cambiamos una slice el otro tambien se verá afectado un ejemplo:
+##### Adición de 1 elemento (append)
 ```
-profesiones := []string{"Caballero Cebolla", "Ilusionista", "Francotirador"}
-profesionesCopia := profesiones
-profesionesCopia[0] = "Alquimista"
-fmt.Printf("Profesiones:       %v\nProfesiones Copia: %v\n", profesiones, profesionesCopia)
+slice := []string{}
+fmt.Println(slice)
+fmt.Printf("Tamaño: %v\n", len(slice))
+fmt.Printf("Capacidad: %v\n", cap(slice))
+
+slice = append(slice, "Mago del Tiempo") // Tenemos que igualarlo al slice 
+fmt.Println(slice)
+fmt.Printf("Tamaño: %v\n", len(slice))
+fmt.Printf("Capacidad: %v\n", cap(slice))
+```
+A tener muy en cuenta: cuando un slice tiene capacidad 2 y tamaño 2 (Osea está lleno) y metemos un nuevo elemento la capacidad del slice se doblará en el caso de que el slice fuese su capacidad de 0 pasará a 2 
+
+Con el siguiente ejemplo se ve muy claro:
+```
+slice := []string{"Mago del Tiempo", "Monje"}
+fmt.Println(slice)
+fmt.Printf("Tamaño: %v\n", len(slice))
+fmt.Printf("Capacidad: %v\n", cap(slice))
+
+slice = append(slice, "Paladín")
+fmt.Println(slice)
+fmt.Printf("Tamaño: %v\n", len(slice))
+fmt.Printf("Capacidad: %v\n", cap(slice))
 ```
 Resultado:
 ```
-Profesiones:       [Alquimista Ilusionista Francotirador]
-Profesiones Copia: [Alquimista Ilusionista Francotirador]
+[Mago del Tiempo Monje]
+Tamaño: 2
+Capacidad: 2
+[Mago del Tiempo Monje Paladín]
+Tamaño: 3
+Capacidad: 4 // la capacidad se ha doblado
 ```
 
+##### Adición de 2 a N elementos (append)
+
+Se pueden añadir de 2 a mas elementos a un slice añadiendo en el append mas argumentos:
+```
+slice := []string{"Mago del Tiempo", "Monje"}
+slice = append(slice, "Paladín","Soldado","Dragontino")
+```
+
+##### Fusión de slices
+
+Podemos fusionar slices ya sea por variable o porque se ha instanciado directamente uno en el propio append
+```
+slice := []string{"Mago del Tiempo", "Monje"}
+slice2 := []string{"Paladín", "Soldado", "Dragontino"}
+
+slice = append(slice, slice2...)                         // Fusión por variable
+slice = append(slice, []string{"Domador", "Cazador"}...) // fusión por slice instanciado
+```
+
+#### Eliminación de elementos
+Se pueden elemininar elementos de un slice de distintas maneras
+
+##### Shift (Eliminación de elementos por los extremos)
+Con esta técnica crearíamos un nuevo array omitiendo valores del slice original
+
+Cortar por el principio
+```
+slice := []string{"Mago del Tiempo", "Monje"}
+// Crearíamos un nuevo slice omitiendo el primer elemento de "slice"
+slice2 := slice[1:]
+```
+Cortar por el final
+```
+slice := []string{"Mago del Tiempo", "Monje"}
+// Crearíamos un nuevo slice omitiendo el último elemento del original
+slice2 := slice[:len(slice)-1]
+```
+
+##### Eliminación de elementos centrales
+
+Aqui las cosas se ponen un poco espinosas teniendo que hacer nuevos slices de las partes del slice original, se ve mejor visualmente con un ejemplo: 
+```
+slice := []string{"Mago del Tiempo", "Monje", "Paladín", "Elementalista", "Esgrimista"}
+
+// Crearíamos un nuevo slice omitiendo el último elemento del original
+// slice[:2] -> crea un array con: Mago del Tiempo Monje
+// slice[4:]... -> añade a ese array creado los elementos resultantes de descartar 4 elementos del slice original
+slice2 := append(slice[:2], slice[4:]...)
+
+// imprime: [Mago del Tiempo Monje Esgrimista]
+// se han eliminado los elementos centrales: Paladín y Elementalista
+fmt.Print(slice2)
+```
+### Mapa
+
+### Struct
 
 
 ## Constantes
