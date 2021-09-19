@@ -191,6 +191,60 @@ numero, numero2 := 1, 2
 
 ### Arrays
 
+#### Instanciación
+
+##### Forma Completa
+`profesiones := [3]string{"Caballero Cebolla", "Ilusionista", "Francotirador"}`
+
+En esta forma se inicializa de manera completa el array declarando el tamaño y los elementos que lo conforman
+
+##### Forma Elegante
+`profesiones2 := [...]string{"Caballero Cebolla", "Ilusionista", "Francotirador"}`
+
+Esta forma es equivalente a la anterior solo que omitiendo el tamaño ya que en este caso resulta dedundante ya que tenemos 3 elementos
+
+Hay casos en los que no deberías de utilizar esta forma ya que tendrías que ir 1 a 1 contando manualmente los elementos entre { } entonces solo eligiría esta manera si es visualmente muy fácil saber cuentos elementos conforman el array 
+
+##### Declaración Tardía 
+```
+var profesiones3 [3]string
+profesiones3[0] = "Caballero Cebolla"
+profesiones3[1] = "Ilusionista"
+profesiones3[2] = "Francotirador"
+```
+En esta forma dejamos la declaración de los elementos para "mas tarde"
+
+Como dato adicional
+1. Aqui no se pueden usar los [...] que utilizamos en la anterior forma
+2. Se pueden dejar posiciones vacías en cuyo caso dependiendo del tipo de objeto cogerían el valor por defecto
+
+#### Punteros en Arrays
+
+```
+profesiones := [...]string{"Caballero Cebolla", "Ilusionista", "Francotirador"}
+profesionesCopia := profesiones
+profesionesCopia[0] = "Mago Azul"
+fmt.Printf("Profesiones:       %v\nProfesiones Copia: %v\n", profesiones, profesionesCopia)
+```
+Resultado:
+```
+Profesiones:       [Caballero Cebolla Ilusionista Francotirador]
+Profesiones Copia: [Mago Azul Ilusionista Francotirador]
+```
+En Go cada "copia" ya sea por asignación o por el envío de estos a una función genera una nueva copia de estos, en otros lenguajes siempre se apunta a la misma dirección de memoria y si modificas uno el otro tambien se ve afectado, en Go no es asi siempre se crea uno nuevo a no ser que hagas lo siguiente
+```
+profesiones := [...]string{"Caballero Cebolla", "Ilusionista", "Francotirador"}
+profesionesCopia := &profesiones
+profesionesCopia[0] = "Domador"
+fmt.Printf("Profesiones:       %v\nProfesiones Copia: %v\n", profesiones, profesionesCopia)
+```
+Resultado:
+```
+Profesiones:       [Domador Ilusionista Francotirador] 
+Profesiones Copia: &[Domador Ilusionista Francotirador]
+```
+Con el modificador & en la asignación le decimos a go que los dos arrays apunten a la misma dirección de memoria por lo tanto si modificas uno, el otro tambien se ve afectado
+
 ### Slices
 
 ## Constantes
