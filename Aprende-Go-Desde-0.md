@@ -247,6 +247,90 @@ Con el modificador & en la asignación le decimos a go que los dos arrays apunte
 
 ### Slices
 
+Los slice son y tienen la misma funcionalidad que un array con alguna que otra excepción que luego veremos
+
+#### Instanciación
+
+##### Forma completa
+```
+sliceOriginal := []int{1, 2, 3, 4, 5}
+fmt.Printf("Slice Original: %v\n", sliceOriginal)
+```
+##### Copia de un slice
+```
+slice2 := sliceOriginal[:]
+fmt.Printf("Slice Copia de Slice Original: %v\n", slice2)
+```
+##### Copia de un Slice con cortes
+
+Una regla que siguen las siguientes formas dependiendo donde esté el número a la derecha o izquierda o en ambos de `:` Inclusivo:Exclusivo
+
+Tambien decir que está nomenclatura tambien se aplica a `Arrays`
+```
+slice3 := sliceOriginal[3:]  //Se descartan los 3 primeros valores de sliceOriginal
+slice4 := sliceOriginal[:4]  // Se cogen solo los 4 primeros elementos de sliceOriginal
+slice5 := sliceOriginal[2:4] // Se descartan los 2 primeros elementos y se obtienen los siguientes elementos (despues del primer descarte) hasta la posicion X del slice original
+
+fmt.Printf("Slice Cortado con principio definido: %v\n", slice3)
+fmt.Printf("Slice Cortado desde el inicio hasta un final definido: %v\n", slice4)
+fmt.Printf("Slice Cortado descartando X elementos y seleccionado Y de los primeros restantes: %v", slice5)
+```
+##### Uso de make para la instanciación de slices
+
+Podemos usar 2 argumentos
+1. tipo -> []int
+2. Tamaño -> 4
+```
+slice := make([]int, 4)
+fmt.Println(slice)
+fmt.Printf("Tamaño: %v\n", len(slice))
+fmt.Printf("Capacidad: %v\n", cap(slice))
+```
+Resultado:
+```
+[0 0 0 0]
+Tamaño: 4
+Capacidad: 4
+```
+Tambien podemos usar 3 argumentos
+1. tipo -> []int
+2. Tamaño -> 4
+3. Capacidad -> 4
+```
+slice2 := make([]int, 4, 10)
+fmt.Println(slice2)
+fmt.Printf("Tamaño: %v\n", len(slice2))
+fmt.Printf("Capacidad: %v", cap(slice2))
+```
+Resultado:
+```
+[0 0 0 0]   
+Tamaño: 4   
+Capacidad: 10
+```
+
+#### Funciones de los Slice
+
+Podemos añadir y quitar elementos de un slice a diferencia de un array no tiene un tamaño predefinido
+
+
+
+#### Punteros en Arrays
+Si recuerdas de los arrays si no usábamos el operador `&` no provocabamos que 2 variabes apuntasen al mismo hueco de memoria en los slice esto siempre es asi de tal menra que si cambiamos una slice el otro tambien se verá afectado un ejemplo:
+```
+profesiones := []string{"Caballero Cebolla", "Ilusionista", "Francotirador"}
+profesionesCopia := profesiones
+profesionesCopia[0] = "Alquimista"
+fmt.Printf("Profesiones:       %v\nProfesiones Copia: %v\n", profesiones, profesionesCopia)
+```
+Resultado:
+```
+Profesiones:       [Alquimista Ilusionista Francotirador]
+Profesiones Copia: [Alquimista Ilusionista Francotirador]
+```
+
+
+
 ## Constantes
 
 Van precedidas de la palabra const
@@ -401,7 +485,7 @@ const (
 
 En el que para verificar que una constante no está inicializada usamos la constante `especialistaError` que vale 0
 
-### Convencioens de nombre
+### Convenciones de nombre
 En otros lengajes verías nombres parecido a esto: CONSTANTE_PI sin embargo en go la convención es la misma que con las variables para el mismo caso en go sería constantePi si queremos que solo sea accesible desde ese paquete o ConstantePi para que sea accesible globalmente (esto aplicado a variables a nivel de paquete las de nivel de función serían con minúscula siempre)
 
 # Scope de variables y convención de nombres
