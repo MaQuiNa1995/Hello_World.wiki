@@ -33,7 +33,8 @@ Valor por defecto: $HOME/go
 
 ### Verificación 
 Al ejecutar el siguiente comando deberías de obtener una respuesta parecida
-go version -> go version go1.17.1 windows/386
+
+go version -> `go version go1.17.1 windows/386`
 
 ## Entorno de desarrollo
 
@@ -41,9 +42,9 @@ Como IDE usaremos Visual studio code en el que al entrar te dará la opción de 
 
 [Descárgalo aquí desde la página oficial](https://az764295.vo.msecnd.net/stable/83bd43bc519d15e50c4272c6cf5c1479df196a4d/VSCodeUserSetup-x64-1.60.1.exe)
 
-cuando lo abrais un pop-up os dará la opción de instalar esos módulos que hablé antes cuando estén todos listos os pondrá en la terminal algo parecido a "you are ready to Go :)"
+Cuando lo abrais un pop-up os dará la opción de instalar esos módulos que hablé antes cuando estén todos listos os pondrá en la terminal algo parecido a "you are ready to Go :)"
 
-Si habeis instalado el cliente de 32 bits de golang tendreis problemas con el analizador de codigo y no podreis usarle
+Si habeis instalado el cliente de 32 bits de golang tendreis problemas con el analizador de código y no podreis usarle
 
 ### Hola mundo en Visual studio
 
