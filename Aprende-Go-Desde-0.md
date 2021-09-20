@@ -419,6 +419,114 @@ fmt.Print(slice2)
 ```
 ### Mapa
 
+Consiste en un par de valores primero la key y luego el value ambos pueden tener cualquier tipo
+
+A tener en cuenta los mapas apuntan siempre a la misma referencia asique si lo pasamos a una función y manipulamosese mapa fuera de la función ese objeto tambien se verá afectado por los cambios
+
+#### Instanciación
+
+##### Forma completa
+```
+// map[tipo de la key] tipo del value
+profesiones := map[int]string{
+	1: "Soldado",
+	2: "Paladín",
+	3: "Dragontino",
+	4: "Lancero",
+}
+fmt.Println(profesiones)
+```
+
+##### Uso de make()
+```
+profesiones2 := make(map[int]string)
+fmt.Println(profesiones2)
+```
+
+#### Lectura de mapas
+
+Se suelen hacer por key para obtener el value de tal manera:
+```
+profesiones := map[int]string{
+	675: "Soldado",
+	432: "Paladín",
+	321: "Dragontino",
+	968: "Lancero",
+}
+// no imprimiría nada ya que no existe ninguna key que valga 3
+fmt.Println(profesiones[3]) 
+// En cambio esto si que imprimiría Dragontino porque el valor 321 existe de key
+fmt.Println(profesiones[321])
+```
+Tenemos otra forma de leer entradas de un mapa leyendo directamente el par o la key del  mismo
+```
+profesiones := map[int]string{
+	675: "Soldado",
+	432: "Paladín",
+	321: "Dragontino",
+	968: "Lancero",
+}
+trabajo, ok := profesiones[675]
+// 	    	Soldado true
+fmt.Println(trabajo, ok)
+trabajo2, ok2 := profesiones[999]
+//                    false
+fmt.Println(trabajo2, ok2)
+```
+trabajo -> value del mapa
+ok -> booleano indicando la existencia en el mapa de esa key (`profesiones[key]`)
+
+En el caso de que solo pongamos uno de los 2 sacaríamos el value de esa key
+```
+trabajo := profesiones[675]
+fmt.Println(trabajo)
+```
+Tambien podemos descartar el valor y quedarnos con el booleano de si existe o no:
+```
+_ , ok := profesiones[675]
+fmt.Println(ok)
+```
+
+A tener en cuenta si sacamos algo que no existe:
+key -> el valor por defecto (String = " " y numeros = 0)
+value -> false
+
+#### Funciones
+
+como en los arrays aqui tambien tenemos la función len() para ver el tamaño del mapa
+
+#### Adición de valores
+
+Podemos añadir valores como se puede observar aqui:
+```
+profesiones := map[int]string{
+	675: "Soldado",
+	432: "Paladín",
+	321: "Dragontino",
+	968: "Lancero",
+}
+// No sacaría nada
+fmt.Println(profesiones[6])
+profesiones[6] = "Samurai"
+// Imprimiría Samurai ya que ahora si está en el mapa
+fmt.Println(profesiones[6])
+```
+Una cosa al tener en cuenta es que cuando añadimos un elemento el mapa puede cambiar totalmente la ordenación
+
+#### Eliminación de elementos por clave
+
+Podemos usar la funcion delete para eliminar entradas del mapa por id, un ejemplo:
+```
+profesiones := map[int]string{
+	675: "Soldado",
+	432: "Paladín",
+	321: "Dragontino",
+	968: "Lancero",
+}
+// mapa , id de la entrada a eliminar
+delete(profesiones, 432)
+fmt.Println(profesiones)
+```
 ### Struct
 
 
