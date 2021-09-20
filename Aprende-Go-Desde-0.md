@@ -7,23 +7,27 @@ https://golang.org/dl/
 Ejecuta el msi descargado en el caso de windows o descomprime donde quieras si lo prefieres antes que un instalador, asegurate de que sea el cliente de 64 bits
 
 ## Verificación de la instalación
+```
 go version -> go version go1.17.1 windows/386
 where go -> C:\Users\MaQuiNa1995\Herramientas\Go\bin\go.exe
-
+```
 # Configuración del entorno
 
 ## Variables de entorno
 
 ### Windows
 1. GOPATH
+
 Es la ruta donde tendrás tu Go descargado
 Valor por defecto: %USERPROFILE%\go
 
 2. PATH
+
 PATH -> otrasEntradas;%GOPATH%
 
 ### Linux
 1. GOPATH
+
 Es la ruta donde tendrás tu Go descargado
 Valor por defecto: $HOME/go
 
