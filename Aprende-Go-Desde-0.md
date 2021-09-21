@@ -560,8 +560,8 @@ fmt.Print(tecnica)
 
 #### Instanciación
 
-```
 ##### Manera normal 
+```
 tecnica := Tecnica{
 	nivelRequerido: 10,
 	nombre:         "Última Pesadilla",
