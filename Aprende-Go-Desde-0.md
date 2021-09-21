@@ -534,6 +534,106 @@ fmt.Println(profesiones)
 ```
 ### Struct
 
+Viene a referirse a objetos en la vida cotidiana, lo que vendría siendo una clase en java por ejemplo
+
+Copias de ese struct no apuntan a la misma referencia por lo que si cambias una la otra no se ve afectada para que sean iguales debemos usar "&" para indicar que esas 2 variables aputan a la misma referencia, es tal cual se hace en Arrays
+
+#### Declaración
+Debemos tener los struct a nivel de paquete
+
+##### Declaración clásica
+```
+type Tecnica struct {
+	nivelRequerido int
+	nombre         string
+	mana           int
+}
+```
+##### Struct anónimo
+
+Se puede declarar un struct directamente en una función 
+```
+tecnica := struct{ nivelRequerido int }{nivelRequerido: 50}
+fmt.Print(tecnica)
+```
+
+
+#### Instanciación
+
+```
+##### Manera normal 
+tecnica := Tecnica{
+	nivelRequerido: 10,
+	nombre:         "Última Pesadilla",
+	mana:           40,
+}
+fmt.Print(tecnica)               // Si queremos consultar todos los valores del struct
+fmt.Print("\n" + tecnica.nombre) // Si queremos consultar un valor en específico
+```
+##### Sintaxis de posicionamiento
+
+Hay otra manera de instanciar un struct eliminando los nombres de los campos en este cada atributo corresponde exactamente a la posicion de los campos del struct a esta técnica se le llama "Positional Syntax"
+
+no es recomendable su uso por razones de mantenibilidad ya que si cambias el orden de los campos o añades otro lo vas a tener dificil para mantenerlo 
+
+un ejemplo:
+```
+tecnica := Tecnica{
+	10,                 // Corresponde con la 1º posición del struct nivelRequerido
+	"Última Pesadilla", // nombre
+	40,                 //mana
+}
+```
+#### Composición
+
+En go no existe la herencia pero tenemos algo parecido usaremos el "embedding" 
+```
+type Magia struct {
+	mana int
+}
+
+type MagiaNegra struct {
+	Magia
+	danno int
+}
+
+func main() {
+	magiaNegra := MagiaNegra{}
+	magiaNegra.mana = 10
+	magiaNegra.danno = 500
+	// {{10} 500}
+	fmt.Println(magiaNegra)
+	// 10
+	fmt.Println(magiaNegra.mana)
+	// 500
+	fmt.Println(magiaNegra.danno)
+}
+```
+En otros lenguajes tradicionales tendríamos una herencia de magia negra con magia, pero en Go tendríamos que embeber Magia dentro de Magia negra
+
+#### Tags
+
+Los tags son usados para añadir constraints o limitaciones esto no actua directamente sobre el struct sino que es usado por frameworks de terceros o uno custom que haga uso de esa información para cierto fin usando el paquete de reflection
+
+Básicamente es añadir metadatos a los campos de un struct para un framework ya sea de terceros o custom use esa información para validar algo o saber como des-serializar un json xml etc
+```
+type Tecnica struct {
+	nivelRequerido int
+	nombre         string `required,max:"10"`
+	mana           int
+}
+
+func main() {
+	tecnicaReflection := reflect.TypeOf(Tecnica{})
+	campo, _ := tecnicaReflection.FieldByName("nombre")
+	// required,max:"10"
+	fmt.Print(campo.Tag)
+}
+```
+
+#### Convenciones de nombres
+
+Al igual que las variables si ponemos mayúscula la primera letra querrá decir que están expuestas a toda la aplicación pero en cambio si está en minúscula estará disponible a nivel de paquete solamente, usaremos pascal naming 
 
 ## Constantes
 
