@@ -885,7 +885,7 @@ case 1:
 	break
 	fmt.Print("Esto o se ejecuta ya que esta debajo de un break")
 ```
-### Switch simple
+## Switch simple
 
 ```
 numero := 1
@@ -899,7 +899,7 @@ default:
 	fmt.Print("Ni 1 ni 2")
 }
 ```
-### Switch multiple
+## Switch multiple
 
 Podemos concatenar condiciones en un mismo case
 ```
@@ -982,3 +982,85 @@ case string:
 	fmt.Print("Es una cadena de texto")
 }
 ```
+# For
+```
+for i := 1; i < 6; i++ {
+	// Imprimiría en consola 1 2 3 4 5 
+	fmt.Print(i)
+	fmt.Print(" ")
+}
+```
+# ForEach
+
+podemos manejar individualmente los valores de un slice o array por ejemplo:
+```
+slice := []int{1, 2, 3}
+for index, valor := range slice {
+	fmt.Print(index, valor)
+}
+```
+Si queremos omitir el index usaremos el `_`
+```
+slice := []int{1, 2, 3}
+for _, value := range slice {
+	fmt.Print(value)
+}
+```
+
+para mapas podremos obtener tanto el value como la key del mapa aunque siempre podremos omitir alguno de los mismos con `_`
+```
+profesiones := map[int]string{
+	675: "Soldado",
+	432: "Paladín",
+	321: "Dragontino",
+	968: "Lancero",
+}
+
+for index, value := range profesiones {
+	fmt.Println(index, value)
+}
+```
+tambien podremos usar strings
+
+```
+cadena := "HolaMundo"
+fmt.Println("Índice | Valor Unicode | Valor en String")
+for index, value := range cadena {
+	fmt.Println(index, value, string(value))
+}
+```
+
+en este caso tendremos la siguiente salida (Lo ordeno en una tabla para que se vea mejor)
+
+| Indice | Valor unicode | Valor en String |
+|:---:|:---:|:---:|
+| 0 | 72  | H |
+| 1 | 111 | o |
+| 2 | 108 | l |
+| 3 | 97  | a |
+| 4 | 77  | M |
+| 5 | 117 | u |
+| 6 | 110 | n |
+| 7 | 100 | d |
+| 8 | 111 | o |
+
+# Labels 
+
+## Breaks
+Al igual que java se pueden hacer uso de las label para por ejemplo en el caso de que tengamos 2 fors 
+```
+	for i := 1; i < 6; i++ {
+		for j := 0; j < 6; j++ {
+			break // esto rompería la ejecución del for con la variable j
+		}
+	}
+label2:
+	for i := 1; i < 6; i++ {
+		for j := 0; j < 6; j++ {
+			break label2 // en cambio este rompería la ejecución de todo ya que la label "label2" está por encima de todo
+		}
+	}
+```
+
+
+
