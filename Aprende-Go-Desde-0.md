@@ -872,7 +872,7 @@ func createCondition() bool {
 }
 ```
 
-## Switch
+# Switch
 
 Los statements que pueden ir dentro y por lo tanto se ejecutarian en cada case pueden ser de 0 a N de tal manera podríamos tener mas de 1 statement en un case un ejemplo muy simple
 
@@ -914,7 +914,7 @@ default:
 A tener en cuenta que en los switch no puede haber valores duplicados es decir que 2 cases distintos tengan el mismo valor te daría un syntax error
 
 
-### Switch avanzado
+## Switch avanzado
 
 Al igual que con los if podemos definir una variable dentro del switch directamente y evaluar ese resultado
 
@@ -928,7 +928,7 @@ default:
 }
 ```
 
-### Switch con condiciones complejas
+## Switch con condiciones complejas
 
 Podemos usar condiciones complejas en nuestros cases un ejemplo:
 ```
@@ -944,7 +944,7 @@ default:
 ```
 en este tipo de switch los cases pueden hacer overlapping ya que puede que 2 cases sean true para cierta condición en estos casos el que antes de evalúe tiene preferencia sobre el resto 
 
-### Switch con fallthrought
+## Switch con fallthrought
 
 A diferencia de java no hay falltrought de manera por defecto, tenemos que indicarlo a traves de `fallthrough` al final de los statement del case
 ```
@@ -966,7 +966,7 @@ Pero sin embargo la consola nos muestra:
 Uno
 Cinco
 ```
-### Switch con interfaces
+## Switch con interfaces
 
 Podemos usar interfaces para por ejemplo saber de que tipo es un valor
 
