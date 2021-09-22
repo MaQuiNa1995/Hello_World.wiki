@@ -642,7 +642,7 @@ Van precedidas de la palabra const
 1. `const constante = "constante"`
 Como dato curioso en otros lenguajes tipo java puedes tener asignacioens de constantes que dependan en la ejecución de una función por ejemplo es decir que se resuelvan en tiempo de ejecución , en Golang eso no se puede pero sin embargo las operaciones matemáticas entre literales o constantes si que están permitidas 
 
-a nivel de compilador:
+A nivel de compilador:
 1. Son inmutables puede aplicarse el "shadow"
 2. Son reemplazadas por el compilador en tiempo de compilación
 3. El valor debe poder ser calculado en tiempo de compilación
@@ -676,8 +676,8 @@ Si quitamos el iota de la constante 2 y 3 tendríamos el mismo resultado ya que 
 ```
 const (
 	constanteEnumerada  = iota // valdría 0
-	constanteEnumerada2  // valdría 1
-	constanteEnumerada3  // valdría 2
+	constanteEnumerada2        // valdría 1
+	constanteEnumerada3        // valdría 2
 )
 ```
 #### Declaración simple con literales
@@ -820,7 +820,165 @@ Por resumir y que quede claro el shadowning es cuando tenemos la misma variable 
 
 Con esta técnica tambien se puede hacer "shadow" a un tipo de las variables de distintos scopes de la misma forma que de los valores
 
+# If
+
+## If básico
+```
+if condicion {
+	fmt.Print("La condicion es afirmativa")
+} else if condicion && otraCondicion {
+	fmt.Print("Las 2 condiciones son afirmativas")
+} else {
+	fmt.Print("La condicion es negativa")
+}
+```
+
+## If avanzado
+Podemos usar un return de varios valores en la condición y usarlo tanto dentro del if como en la condición como por ejemplo la variable ok que dictamina si la key con valor `675 -> osea la variable id` está en el mapa `profesiones` 
+
+Luego dento del if usamos la variable trabajo que lleva el valor de la key con valor 675 en el mapa 
+
+```
+profesiones := map[int]string{
+	675: "Soldado",
+	432: "Paladín",
+	321: "Dragontino",
+	968: "Lancero",
+}
+
+id := 675
+if trabajo, ok := profesiones[id]; ok {
+	fmt.Printf("Trabajo con id: %v y value: %v", id, trabajo)
+}
+```
+### Comparadores
+
+En Go se pueden usar todos operadores habituales de la programación `& | < > ==`
+
+### Llamadas a funciones
+
+En go las condiciones tambien pueden ser el return de una función
+```
+func main() {
+
+	if createCondition() == false {
+		fmt.Print("La condición es falsa")
+	}
+}
+
+func createCondition() bool {
+	fmt.Print("Retornando condición")
+	return true
+}
+```
+
+## Switch
+
+Los statements que pueden ir dentro y por lo tanto se ejecutarian en cada case pueden ser de 0 a N de tal manera podríamos tener mas de 1 statement en un case un ejemplo muy simple
+
+Tambien podemos hacer uso de break si por cualquier razón en un caso específico no queremos ejecutar cierta parte del switch poniendo un `break` en el ejemplo no va a tener mucho sentido pero esto junto a un if por ejemplo si que podría llegar a tener sentido
+```
+switch {
+case 1:
+	fmt.Print("Puedo tener mas de 1 statement entre cases")
+	fmt.Print("Y pertenecerían al mismo case en este caso del valor numero > 0")
+	break
+	fmt.Print("Esto o se ejecuta ya que esta debajo de un break")
+```
+### Switch simple
+
+```
+numero := 1
+switch numero {
+
+case 1:
+	fmt.Print("Uno")
+case 2:
+	fmt.Print("Dos")
+default:
+	fmt.Print("Ni 1 ni 2")
+}
+```
+### Switch multiple
+
+Podemos concatenar condiciones en un mismo case
+```
+numero := 1
+switch numero {
+case 1, 2:
+	fmt.Print("Uno o Dos")
+default:
+	fmt.Print("Ni 1 ni 2")
+}
+```
+A tener en cuenta que en los switch no puede haber valores duplicados es decir que 2 cases distintos tengan el mismo valor te daría un syntax error
 
 
+### Switch avanzado
 
+Al igual que con los if podemos definir una variable dentro del switch directamente y evaluar ese resultado
 
+```
+// Definimos una variable directamente en el switch y calculamos su valor ->  2 + 1 = 3
+switch suma := 2 + 1; suma {
+case 1, 2:
+	fmt.Print("Uno o Dos")
+default:
+	fmt.Print("Ni 1 ni 2")
+}
+```
+
+### Switch con condiciones complejas
+
+Podemos usar condiciones complejas en nuestros cases un ejemplo:
+```
+numero := 0
+switch {
+case numero > 0:
+	fmt.Print("Mayor que cero")
+case numero < 0:
+	fmt.Print("Menor que cero")
+default:
+	fmt.Print("Es cero")
+}
+```
+en este tipo de switch los cases pueden hacer overlapping ya que puede que 2 cases sean true para cierta condición en estos casos el que antes de evalúe tiene preferencia sobre el resto 
+
+### Switch con fallthrought
+
+A diferencia de java no hay falltrought de manera por defecto, tenemos que indicarlo a traves de `fallthrough` al final de los statement del case
+```
+numero := 1
+
+switch {
+case numero > 0:
+	fmt.Println("Uno")
+	// Esto haría que se ejecutase el siguiente case aunque el mismo sea false
+	fallthrough
+case numero > 5: // Esto es false ya que numero es = 1
+	fmt.Println("Cinco")
+default:
+	fmt.Println("Ni 1 ni 5")
+}
+```
+Pero sin embargo la consola nos muestra:
+```
+Uno
+Cinco
+```
+### Switch con interfaces
+
+Podemos usar interfaces para por ejemplo saber de que tipo es un valor
+
+```
+var condicion interface{} = 1 // podemos asignar cualquier valor de los aprendidos en este tutorial
+
+switch condicion.(type) { // Conseguiríamos el type de la interfaz
+case int, int8, int16, int32, int64:
+	fmt.Print("Es un entero")  // Se ejecutaría este case
+case float32, float64:
+	fmt.Print("Es un decimal")
+case string:
+	fmt.Print("Es una cadena de texto")
+}
+```
