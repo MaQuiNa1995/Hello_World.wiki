@@ -1057,10 +1057,159 @@ Al igual que java se pueden hacer uso de las label para por ejemplo en el caso d
 label2:
 	for i := 1; i < 6; i++ {
 		for j := 0; j < 6; j++ {
-			break label2 // en cambio este rompería la ejecución de todo ya que la label "label2" está por encima de todo
+			// en cambio este rompería la ejecución de todo
+			// ya que la label "label2" está por encima de los 2 for
+			break label2 
 		}
 	}
 ```
+# Defer
 
+defer es la técnica por la cual el statement que vaya precedido de él se ejecutará el último inmediatamente antes del return de la función (en el caso de que no haya return será el ultimo statement en ejecutarse) un ejemplo:
+```
+fmt.Println(1)
+defer fmt.Println(2) // statement deferido
+fmt.Println(3)
+```
+Resultado:
+```
+1
+3
+2
+```
+Ahora que pasa si tenemos varios statements deferidos
+```
+defer fmt.Println(1)
+defer fmt.Println(2)
+defer fmt.Println(3)
+```
+Resultado:
+```
+3
+2
+1
+```
+El comportamiento que nos vendría a la cabeza que tendría que tener este código debería de ser 1 2 3 ya que se ejecuta todo al final del método, pero en cambio obtenemos justo lo contrario
 
+Esto es debido a que los statements deferidos funcionan por FILO (First In Last Out) imagina una pila de libros y ten presente la regla de que solo puedes coger 1 a la vez si apilas 3 libros libro1 libro2 y libro3 en ese orden concreto cuando quieras coger esos libros el primero que recogerás es el libro3
+
+Ocurre lo mismo con los statements deferidos el ultimo que entra es el primero en salir
+
+## Usos
+
+Los usos de esto podría ser por ejemplo el cierre de recursos , podrías tener al final del método el cierre de los mismos pero podrías olvidarte de todos los recursos que tienes que cerrar haciendo defer asociarías el abrir del recurso con el cerrar del mismo inmediatamente despues (aunque realmente lo ejecutarías al final de la función)
+
+### Problemas
+
+Una cosa a tener en cuenta es que por ejemplo si estás en un for loop y el usar el defer para cerrar un recurso que esté en ese for cuando realmente se va a ejecutar ese statement es al final de la función lo del for loop podrías tener miles de recursos abiertos a la vez así (que luego se cerrarían pero no deberías ya que podría dar lugar a fallos o problemas de rendimiento)
+
+### Soluciones
+
+Una opción sería delegar ese cierre de recurso a una función y hacer ahí el defer
+
+## Llamadas a funciones y parámetros
+
+Según lo que vimos anteriormente podrías pensar que este codigo imprimiría `final`
+```
+variable := "comienzo"
+defer fmt.Print(variable)
+variable = "final"
+```
+Pero la realidad es que imprimiría `comienzo` esto es debido a que en las llamadas a funciones deferidas lo que se va a ejecutar coge los valores de los argumentos que tuviera en ese momento esa variable de tal manera que en nuestro ejemplo cogería el valor `comienzo`
+
+# Panicking
+
+Esto es por ejemplo un erro grave en Go , no hay muchos casos por lo que se pueda dar un error grave del que la aplicación no sepa como seguir por ejemplo el típico caso sería una petición a un servidor remoto en el que no se recibe respuesta alguna , esto no es causa de un panic ya que tendremos un valor de error para interpretar en este caso por ejemplo un 500 o un 404 por decir algunos
+
+Un ejemplo de panic sería que estás intentand leer una plantilla para generar una página web pues bien si no se puede leer esa plantilla no se puede seguir porque sería un error grave del que no puedes recuperarte
+
+por otro lado si vas a abrir un fichero de log y no puedes abrirle ese no es un panic ya que la ejecución puede seguir
+
+En go un error grave es lo que se le llama un panic ya que la aplicación no sabe que hacer despues de eso:
+```
+	numero1, numero2 := 1, 0
+	division := numero1 / numero2
+	fmt.Print(division)
+```
+```
+panic: runtime error: integer divide by zero
+
+goroutine 1 [running]:
+main.main()
+        C:/Users/MaQuiNa1995/workspace/Go_Workspace/HolaMundo/src/maquina1995/hola.mundo/Main.go:11 +0x11
+exit status 2
+```
+## Provocar panics
+
+Podemos probecar errores manualmente gracias a la funcion panic()
+```
+fmt.Println("Comienzo")
+panic("Algo malo ha pasado")
+// el IDE nos avisará de que este statement no va a ejecutarse
+fmt.Println("Fin") 
+```
+Resultado:
+```
+Comienzo
+panic: Algo malo ha pasado
+
+goroutine 1 [running]:
+main.main()
+        C:/Users/MaQuiNa1995/workspace/Go_Workspace/HolaMundo/src/maquina1995/hola.mundo/Main.go:14 +0x65
+exit status 2
+```
+Un tema importante es que el panic será ejecutado justo despues de los statements que hayan sido deferidos asique nuestros posibles cierres de recursos que tengamos deferidos podrán ejecutarse normalmente
+
+# Recover
+
+Es usado para salvar un error grave (panic) , solo es útil en statements que estén deferidos ya que como hablamos anteriormente estos se ejecutan antes del panic por lo tanto podrán arreglar el error
+
+Cuando se produce un error la función que se estuviera ejecutando en ese momento para su ejecución pero si salvas ese error las funciones padre que hayan llamado a esta podrían seguir la ejecución
+
+# Punteros
+
+```
+numero1 := 1
+// aunque se asigne a numero2 apuntan
+// a distintas direcciones de memoria
+numero2 := numero1
+fmt.Println(numero1, numero2) // 1 1
+
+// al no apuntar a la misma dirección de memoria
+// aunque asignemos el valor 0 numero2 no se ve afectada
+numero1 = 8
+fmt.Println(numero1, numero2) // 8 1
+```
+
+## Creación
+
+```
+var numero1 int = 1
+// Hemos creado un puntero para indicar
+// que numero2 va a tener un puntero de tipo integer
+// a la variable numero 2
+var numero2 *int = &numero1
+fmt.Println(numero1, numero2) // 1 0xc0000aa058
+
+// Ahora al apuntar a la misma referencia de memoria
+// Al cambiar uno el otro tambien se ve reflejado
+numero1 = 8
+fmt.Println(numero1, numero2) // 8 0xc0000aa058
+```
+Ahora el 0xc0000aa058 representaría la dirección de memoria donde estaría almacenado el valor 8 podemos probar esto convirtiendo la variable numero1 a un puntero añadiendo el siguiente statement al código anterior `fmt.Println(&numero1) // 0xc0000aa058 0xc0000aa058`
+
+## Deferenciación
+
+Podemos recuperar un valor que esté almacenado en un puntero gracias a `*`
+```
+var numero1 int = 1
+var numero2 *int = &numero1
+fmt.Println(numero1, numero2) // 1 0xc0000aa058
+
+numero1 = 8
+// Al usar el asterisco estamos reemplazando el
+// valor de la memoria donde está almacenada por su valor real
+fmt.Println(numero1, *numero2) // 8 8
+```
+# Funciones
 
