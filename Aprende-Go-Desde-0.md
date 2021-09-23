@@ -1334,14 +1334,204 @@ func saludarPorConsola(saludo *string, nombres ...string) {
 }
 ```
 Puedes incluso no pasar ningun argumento en el parámetro del var arg de modo que en la funcion de antes sería plausible esto: `saludarPorConsola(&saludo)`
+
 De tal manera que entonces el forEach no se ejecutaría ya que nombres estaría vacío
-
-
 
 ## Return
 
+Podemos retornar mas de 1 valor en go en las funciones esto es util para por ejemplo evitar el uso de panic y controlar el flujo de errores con objetos secundarios un ejemplo:
+
+```
+func main() {
+	division, error := dividir(5.0, 0.0)
+
+	// Si error no es nulo quiere decir que hubo excepciones
+	if error != nil {
+		// imprimimos por consola el error
+		fmt.Print("Hubo un error mas info: ", error)
+		// paramos la ejecución del método
+		return
+	}
+	// Imprimimos el valor de la división
+	fmt.Print("El valor de la división es:", division)
+}
+
+// En una función podemos retornar mas de un valor
+// normalmente el 1º es el resultado de la función
+// y los segundos y sucesivos son errores por ejemplo
+func dividir(dividendo, divisor float64) (float64, error) {
+
+        // En go usamos las ward clausules en la medida
+        // de lo posible para evitar piramides infernales de ifs
+	if divisor == 0.0 {
+		// En vez de controlar el flujo con panic
+		// usamos la String creada a partir de fmt.Errorf
+		return 0.0, fmt.Errorf("No se puede dividir entre 0")
+	}
+
+	// retornamos el valor de la división y nil
+	// que indica que no hubo error
+	return dividendo / divisor, nil
+}
+```
+
 ## Funciones anónimas
 
+En go podemos crear funciones dentro de funciones 
+
+### Simple
+```
+func main() {
+        // Declaramos la funcion
+	func() {
+		fmt.Print("Hola")
+        // y con los `()` hacemos la llamada a
+        // la misma inmediatamente
+	}()
+}
+```
+
+### Problema en entornos asincronos
+```
+func main() {
+
+	// podemos usar variables de fuera de la
+	// función ya que está en el mismo scope
+	// Aqui el problema es que en cuanto vayamos
+	// a la programación asincrona vamos a tener problemas
+	for i := 0; i < 5; i++ {
+		func() {
+			fmt.Print(i)
+		}()
+	}
+	// Esto en cambio tiene garantizado el correcto
+	//funcionamiento en entornos asincronos
+	// ya que se le pasa el valor vada ciclo
+	for i := 0; i < 5; i++ {
+		func(i int) {
+			fmt.Print(i)
+		}(i)
+	}
+}
+```
 ## Funciones como tipos
 
+En go podemos tener funciones como variables un ejemplo
+
+```
+func main() {
+
+	// Aqui declararíamos la función
+	funcion := func() {
+		fmt.Print("saludos desde dentro de una función")
+	}
+
+	// Aqui tenemos otra forma de declarar una función
+	var funcion2 func() = func() {
+		fmt.Print("saludos desde otra función nueva")
+	}
+
+	// aqui las ejecutaríamos
+	funcion()
+	funcion2()
+
+}
+```
 ## Métodos
+
+Son básicamente los mismo que una función solo que le damos un contexto donde ejecutarse para asi por ejemplo de 1 struct podemos definir "métodos" como si por ejemplo en java en una clase metiéramos un método un ejemplo
+
+```
+type hechicero struct {
+	mana   int
+	nombre string
+}
+
+func main() {
+
+	mago := hechicero{
+		100,
+		"MaQuiNa",
+	}
+
+	fmt.Println("Maná actual del mago: ", mago.mana)
+	// Aunque el struct no tenga este metodo hemos anclado esa función a ese tipo
+	mago.lanzarHechizo()
+	fmt.Println("Maná actual del mago: ", mago.mana)
+}
+
+// en este caso estamos "añadiendo" una función para poder ser invocada desde hechicero
+// de tal manera aunque los struct no puedan tener una función dentro como si de una clase
+// y un método en java serían podemos vincular una función a cierto struct
+
+// notese que si queremos que los cambios que hagamos a este struct se hagan
+// efectivos para en este caso la función main desde donde hemos pasado el struct
+// necesitamos marcar el tipo del parámetro con un *
+func (mago *hechicero) lanzarHechizo() {
+	mago.mana = mago.mana - 10
+	fmt.Println(mago.nombre, " Lanza Bola de fuego maná restante: ", mago.mana)
+}
+```
+Resultado:
+```
+Maná actual del mago:  100
+MaQuiNa  Lanza Bola de fuego maná restante:  90
+Maná actual del mago:  90
+```
+
+# Interfaces
+
+Las interfaces no describen datos como los structs , sino comportamientos un ejemplo del uso de las mismas:
+```
+/*
+ Se define un comportamiento es decir en este caso se va a
+ escribir bytes en algun lugar ya sea un fichero una conexión TCP
+ solo nos interesa lo que entra y lo que sale de la función
+ esto es lo que denominamos "comportamiento"
+
+ Lo que devuelva será (nº de bytes escritos y el posible
+	error que pueda producirse) respectivamente
+*/
+type Escritor interface {
+	Write([]byte) (int, error)
+}
+
+/*
+ Ahora solo necesitamos un struct que implemente esa interfaz
+ si vienes de otros lenguajes tipo java esperarías algo tipo
+ implements para implementar la interfaz pero en go , eso se hace
+ creando un método con la misma firma que el método de la interfaz
+ que acepte este struct
+*/
+type EscritorConsola struct{}
+
+/*
+ Aqui definimos la implementación de la interfaz
+*/
+func (escritorConsola EscritorConsola) Write(bytesEscribir []byte) (int, error) {
+	bytesEscritos, error := fmt.Print(string(bytesEscribir))
+	return bytesEscritos, error
+}
+
+func main() {
+
+	// De tal manera que puedo sustituir EscritorConsola{} por por ejemplo
+	// EscritorArchivo{} ya que ese tambien implementaría la interfaz Escritor
+	// porque cumple el contrato(método) de la misma
+	var escritor Escritor = EscritorConsola{}
+	escritor.Write([]byte("Hola mundo"))
+}
+```
+
+## Convención de nombres
+
+* El nombre de la interfaz debe ser descriptivo de lo que hace
+* El nombre de la interfaz debe describir una accion (escribir)
+* Si tienes una interfaz con 1 solo método el nombre de la interfaz tendría que ser el nombre del método tambien
+* Si tienes mas de un método en la interfaz el nombre debe indicar en conjunto es decir si tienes sumar dividir restar y multiplicar la interfaz se debería de llamar Calcular
+
+## Interfaces de interfaces 
+
+
+
+
