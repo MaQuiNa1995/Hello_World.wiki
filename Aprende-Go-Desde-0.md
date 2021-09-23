@@ -1166,6 +1166,34 @@ Es usado para salvar un error grave (panic) , solo es útil en statements que es
 
 Cuando se produce un error la función que se estuviera ejecutando en ese momento para su ejecución pero si salvas ese error las funciones padre que hayan llamado a esta podrían seguir la ejecución
 
+un ejemplo de un manejo de excepción:
+```
+func main() {
+	fmt.Print("Empieza el main")
+	numero := -1
+	start(numero)
+	fmt.Printf("Acaba el main")
+}
+
+func start(numero int) {
+
+	// Requiere que esté deferida para
+	// que pueda manejar la excepción
+	// tambien puede ser una función anónima
+	defer manejarExcepcion()
+	if numero == 0 {
+		panic("Error: el valor de número no puede ser cero")
+	}
+	fmt.Printf("El número es %v\n", numero)
+}
+
+func manejarExcepcion() {
+	if exception := recover(); exception != nil {
+		fmt.Println("Manejando la excepción: ", exception)
+	}
+}
+```
+
 # Punteros
 
 ```
@@ -1212,4 +1240,108 @@ numero1 = 8
 fmt.Println(numero1, *numero2) // 8 8
 ```
 # Funciones
+Una aplicación siempre debe tener un punto de entrada:
 
+```
+// siempre en el paquete main
+package main
+
+import "fmt"
+
+// Sin parámetros y llamada main
+func main() {
+	fmt.Print("Empieza el main")
+}
+```
+## Convención de nombres
+Se sigue las reglas normales ya descritas en la guía pascalCase o camelCase con la primera minuscula (solo disponible para ese fichero) y con la primera mayúscula para que pueda ser accedido desde toda la aplicación
+
+## Parámetros 
+
+```
+func main() {
+	pintarEnConsola("mensaje")
+}
+
+// func nombre (nombreVariable tipo, ...) 
+func pintarEnConsola(mensaje string) {
+	fmt.Print(mensaje)
+}
+```
+Si tienes mas de 1 variable del mismo tipo podrías agruparlas
+```
+func pintarEnConsola(mensaje, mensaje2 string, numero int) {
+	fmt.Print(mensaje, mensaje2, numero)
+}
+```
+## Punteros en parámetros de funciones
+
+```
+func main() {
+	saludo := "Hola "
+	nombre := "MaQuiNa"
+
+	saludarPorConsola(saludo, nombre)
+
+	println("Hemos saludado a", nombre)
+}
+
+func saludarPorConsola(saludo, nombre string) {
+	fmt.Println(saludo, nombre)
+	nombre = "nombreCambiado"
+}
+```
+Resultado:
+```
+Hola  MaQuiNa
+Hemos saludado a MaQuiNa
+```
+```
+func main() {
+	saludo := "Hola "
+	nombre := "MaQuiNa"
+
+	saludarPorConsola(&saludo, &nombre)
+
+	println("Hemos saludado a", nombre)
+}
+
+func saludarPorConsola(saludo, nombre *string) {
+	fmt.Println(*saludo, *nombre)
+	*nombre = "nombreCambiado"
+}
+```
+Resultado:
+```
+Hola  MaQuiNa
+Hemos saludado a nombreCambiado
+```
+### Vararg 
+Podemos usar esta notación para wrapear un conjunto de variables en un slice y trabajar con una serie de posibles valores indeterminado
+```
+func main() {
+	saludo := "Hola"
+	nombre := "MaQuiNa"
+	nombre2 := "MaQuina2"
+
+	saludarPorConsola(&saludo, nombre, nombre2)
+}
+
+func saludarPorConsola(saludo *string, nombres ...string) {
+	for _, nombre := range nombres {
+		fmt.Println(*saludo, nombre)
+	}
+}
+```
+Puedes incluso no pasar ningun argumento en el parámetro del var arg de modo que en la funcion de antes sería plausible esto: `saludarPorConsola(&saludo)`
+De tal manera que entonces el forEach no se ejecutaría ya que nombres estaría vacío
+
+
+
+## Return
+
+## Funciones anónimas
+
+## Funciones como tipos
+
+## Métodos
