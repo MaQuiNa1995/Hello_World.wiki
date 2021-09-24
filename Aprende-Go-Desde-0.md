@@ -1532,6 +1532,10 @@ func main() {
 
 ## Interfaces de interfaces 
 
+Las interfaces de interfaces se usan principalmente para recolectar una serie de utilidades que son a su vez interfaces como podría ser la conexión a una base de datos tendrías por ejemplo un método para abrir la conexión a la misma y otro para cerrarlo
 
+```
+
+```
 
 
